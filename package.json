@@ -1,0 +1,115 @@
+{
+ "name": "smart-cleaner",
+ "displayName": "Smart Cleaner",
+ "publisher": "unique-creators",
+ "author": {
+  "name": "Unique Creators",
+  "email": "support@uniquecreators.net",
+  "url": "https://www.uniquecreators.net"
+ },
+ "description": "A professional-grade VS Code extension for intelligent comment removal and code sanitation. Preserves strings, regex literals, and documentation. Produced by Unique Creators.",
+ "version": "1.0.0",
+ "homepage": "https://www.uniquecreators.net",
+ "repository": {
+  "type": "git",
+  "url": "https://github.com/uniquecreators/smart-cleaner"
+ },
+ "bugs": {
+  "url": "https://github.com/uniquecreators/smart-cleaner/issues",
+  "email": "support@uniquecreators.net"
+ },
+ "license": "MIT",
+ "engines": {
+  "vscode": "^1.54.0"
+ },
+ "categories": [
+  "Formatters",
+  "Other"
+ ],
+ "keywords": [
+  "comment",
+  "cleaner",
+  "remove",
+  "sanitizer",
+  "formatting",
+  "utility"
+ ],
+ "activationEvents": [
+  "onCommand:smart-cleaner.removeComments"
+ ],
+ "qna": false,
+ "main": "./dist/extension.js",
+ "contributes": {
+  "commands": [
+   {
+    "command": "smart-cleaner.removeComments",
+    "title": "Smart Remove Comments"
+   }
+  ],
+  "configuration": {
+   "title": "Smart Cleaner",
+   "properties": {
+    "smartCleaner.languages": {
+     "type": "object",
+     "default": {},
+     "description": "Custom comment configuration for languages. Example: { \"mylang\": { \"line\": \"//\", \"block\": [\"/*\", \"*/\"] } }"
+    },
+    "smartCleaner.keepDocumentation": {
+     "type": "boolean",
+     "default": true,
+     "description": "Preserve documentation comments (e.g., /** ... */, ///, \"\"\")."
+    },
+    "smartCleaner.removeDebugStatements": {
+     "type": "boolean",
+     "default": false,
+     "description": "Remove debug statements like console.log, print, etc."
+    },
+    "smartCleaner.maxConsecutiveEmptyLines": {
+     "type": "integer",
+     "default": 1,
+     "description": "Maximum number of consecutive empty lines allowed. 1 means one empty line (two newlines). Set to -1 to disable consolidation."
+    },
+    "smartCleaner.removeRegions": {
+     "type": "boolean",
+     "default": false,
+     "description": "Remove region tags (e.g., #region, #endregion, //<editor-fold>)."
+    },
+    "smartCleaner.statusBarMessageTimeout": {
+     "type": "integer",
+     "default": 3000,
+     "description": "Duration in milliseconds for status bar messages to stay visible."
+    },
+    "smartCleaner.yieldThreshold": {
+     "type": "integer",
+     "default": 5000,
+     "description": "Number of iterations before yielding to the event loop. Lower values improve UI responsiveness but slow down processing."
+    }
+   }
+  }
+ },
+ "scripts": {
+  "vscode:prepublish": "pnpm run package",
+  "compile": "webpack",
+  "watch": "webpack --watch",
+  "package": "webpack --mode production --devtool hidden-source-map",
+  "compile-tests": "tsc -p . --outDir out",
+  "watch-tests": "tsc -p . -w --outDir out",
+  "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+  "lint": "eslint src",
+  "test": "vscode-test"
+ },
+ "devDependencies": {
+  "@types/vscode": "^1.54.0",
+  "@types/mocha": "^10.0.10",
+  "@types/node": "22.x",
+  "@typescript-eslint/eslint-plugin": "^8.39.0",
+  "@typescript-eslint/parser": "^8.39.0",
+  "eslint": "^9.32.0",
+  "typescript": "^5.9.2",
+  "ts-loader": "^9.5.2",
+  "webpack": "^5.101.0",
+  "webpack-cli": "^6.0.1",
+  "@vscode/test-cli": "^0.0.11",
+  "@vscode/test-electron": "^2.5.2"
+ }
+}
